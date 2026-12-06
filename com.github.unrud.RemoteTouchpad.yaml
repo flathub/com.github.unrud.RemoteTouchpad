@@ -15,8 +15,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/Unrud/remote-touchpad
-        tag: v1.5.5
-        commit: d7cd061142df1366cf7eef844d34f65022fdd122
+        tag: v1.5.6
+        commit: b0b6df3b02b140dc00e6a30c6d59ca03f9379e54
         x-checker-data:
           type: json
           url: https://api.github.com/repos/Unrud/remote-touchpad/releases/latest
