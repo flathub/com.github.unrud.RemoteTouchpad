@@ -1,6 +1,6 @@
 app-id: com.github.unrud.RemoteTouchpad
 runtime: org.freedesktop.Platform
-runtime-version: '26.08'
+runtime-version: "26.08"
 sdk: org.freedesktop.Sdk
 command: remote-touchpad
 sdk-extensions:
@@ -12,37 +12,6 @@ finish-args:
   - --share=network
 modules:
   - name: remote-touchpad
-    sources:
-      - type: git
-        url: https://github.com/Unrud/remote-touchpad
-        tag: v1.5.5
-        commit: d7cd061142df1366cf7eef844d34f65022fdd122
-        x-checker-data:
-          type: json
-          url: https://api.github.com/repos/Unrud/remote-touchpad/releases/latest
-          tag-query: .tag_name
-      - type: git
-        url: https://github.com/godbus/dbus
-        tag: v5.2.2
-        commit: a8ac15ba63645f02ffd57f4b443203279ab40b30
-        dest: vendor/github.com/godbus/dbus/v5
-      - type: git
-        url: https://github.com/skip2/go-qrcode
-        commit: da1b6568686e89143e94f980a98bc2dbd5537f13
-        dest: vendor/github.com/skip2/go-qrcode
-      - type: git
-        url: https://github.com/golang/net
-        tag: v0.59.0
-        commit: 540d04cfe5028e2655754591a4d3e08c586809f2
-        dest: vendor/golang.org/x/net
-      - type: git
-        url: https://github.com/golang/sys
-        tag: v0.48.0
-        commit: 613e2570718ecde85c04e69ebd5585c3881c442c
-        dest: vendor/golang.org/x/sys
-      - type: file
-        path: modules.txt
-        dest: vendor
     buildsystem: simple
     build-commands:
       - . /usr/lib/sdk/golang/enable.sh; go build -tags portal,x11
@@ -51,8 +20,34 @@ modules:
       - install -Dm0644 -t /app/share/metainfo desktop/com.github.unrud.RemoteTouchpad.metainfo.xml
       - install -Dm0644 -t /app/share/applications desktop/com.github.unrud.RemoteTouchpad.desktop
       - install -Dm0644 -t /app/share/icons/hicolor/scalable/apps desktop/com.github.unrud.RemoteTouchpad.svg
-      - |
-        for res in 16 32 48 64 128 256 512; do
-          rsvg-convert --height "${res}" --keep-aspect-ratio --format png --output com.github.unrud.RemoteTouchpad.png desktop/com.github.unrud.RemoteTouchpad.svg || exit 1
-          install -Dm0644 -t "/app/share/icons/hicolor/${res}x${res}/apps" com.github.unrud.RemoteTouchpad.png || exit 1
-        done
+    sources:
+      - type: git
+        url: https://github.com/Unrud/remote-touchpad
+        tag: v1.5.6
+        commit: b0b6df3b02b140dc00e6a30c6d59ca03f9379e54
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/Unrud/remote-touchpad/releases/latest
+          tag-query: .tag_name
+      - type: git
+        url: https://github.com/godbus/dbus
+        tag: v5.2.4
+        commit: 4e46d5eb6d1926b98ce405d4909cf3588698ace5
+        dest: vendor/github.com/godbus/dbus/v5
+      - type: git
+        url: https://github.com/skip2/go-qrcode
+        commit: da1b6568686e89143e94f980a98bc2dbd5537f13
+        dest: vendor/github.com/skip2/go-qrcode
+      - type: git
+        url: https://github.com/golang/net
+        tag: v0.63.0
+        commit: e573c118f8a9bddf68306f814cd38dbe11bf7b10
+        dest: vendor/golang.org/x/net
+      - type: git
+        url: https://github.com/golang/sys
+        tag: v0.50.0
+        commit: 00227f1d192842e243cba7763c1f9a1fcb1c4344
+        dest: vendor/golang.org/x/sys
+      - type: file
+        path: modules.txt
+        dest: vendor
